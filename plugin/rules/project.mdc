@@ -1,0 +1,14 @@
+---
+description: Spec-driven development process
+alwaysApply: true
+---
+These rules apply only to repositories that contain `.project-kit/project-config.yml`. Ignore them everywhere else.
+
+- For specification and delivery work, use the /project-* commands.
+- Order: project-init and project-constitution (once per project), project-draft, approval, project-spec, project-clarify, project-plan, project-tasks, project-analyze, project-push, project-implement, project-sync, project-check.
+- A project that already uses Spec Kit is moved over with /project-migrate, after project-init.
+- Confluence is the source of truth for specifications and the constitution. Never edit `spec.md` or `.project-kit/memory/constitution.md` by hand.
+- Never write the approval line in Confluence.
+- If the code diverges from the specification, fix the code or record a question with project-draft.
+- Every data model or infrastructure change updates the related Confluence page in the same change.
+- Write all documents, issues, comments and replies in English.

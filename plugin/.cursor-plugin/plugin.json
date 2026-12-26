@@ -1,0 +1,7 @@
+{
+  "name": "project-kit",
+  "version": "0.7.0",
+  "description": "Spec-driven development with Confluence and Jira",
+  "license": "MIT",
+  "keywords": ["spec-driven", "confluence", "jira"]
+}

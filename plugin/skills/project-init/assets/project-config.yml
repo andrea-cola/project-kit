@@ -1,0 +1,20 @@
+atlassian:
+  cloud_id: ""
+confluence:
+  constitution_page_ids: []   # common company page first, then the project page
+  space_key: ""
+  specs_parent_page_id: ""   # specifications are created under this page
+  approved_line: "Status: Approved"
+  data_model_page_id: ""
+  infrastructure_page_id: ""
+watched_paths:
+  data_model: []       # files or folders that describe the data model
+  infrastructure: []       # to be filled in
+jira:
+  project_key: ""          # REQUIRED
+  epic_type: "Epic"
+  story_type: "Story"      # one per phase in tasks.md
+  task_type: "Subtask"     # Jira puts sub-tasks under a Story; check the name in your project
+  status:
+    in_progress: "In Progress"
+    done: "Done"

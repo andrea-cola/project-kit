@@ -1,0 +1,5 @@
+{
+  "name": "project-kit",
+  "owner": { "name": "Project Kit contributors" },
+  "plugins": [{ "name": "project-kit", "source": "plugin" }]
+}
