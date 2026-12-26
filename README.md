@@ -73,7 +73,7 @@ Listed in the order of a normal feature. Compared with [Spec Kit](https://github
 | `/project-analyze` | Checks spec, plan and tasks, read-only | `analyze` | Project rules on top |
 | `/project-push` | Creates Jira Stories and Subtasks, without duplicates | None | New |
 | `/project-implement` | Implements the tasks with approval gates | `implement` | Requires the Jira mapping |
-| `/project-sync` | Updates Jira from committed, tested tasks | None | New |
+| `/project-sync` | Updates Jira status and start and end dates from committed, tested tasks | None | New |
 | `/project-check` | Finds drift between Confluence, repository and Jira | None | New |
 | Not included | Compares code with spec and plan | `converge` | |
 | Not included | Builds quality checklists | `checklist` | |
