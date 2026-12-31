@@ -6,6 +6,8 @@ import sys
 from importlib.metadata import version
 from pathlib import Path
 
+REMOVED_SKILLS = ("project-sync",)  # commands of earlier versions, deleted on update
+
 
 def plugin_dir() -> Path:
     packaged = Path(__file__).parent / "plugin"
@@ -17,6 +19,8 @@ def init(folder: str) -> None:
     if not target.is_dir():
         sys.exit(f"Folder not found: {target}")
     plugin = plugin_dir()
+    for name in REMOVED_SKILLS:
+        shutil.rmtree(target / ".cursor/skills" / name, ignore_errors=True)
     shutil.copytree(plugin / "skills", target / ".cursor/skills", dirs_exist_ok=True,
                     ignore=shutil.ignore_patterns("__pycache__", "*.pyc"))
     rules = target / ".cursor/rules"

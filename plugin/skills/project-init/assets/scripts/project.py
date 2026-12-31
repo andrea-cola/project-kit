@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Deterministic parts of the kit: tasks.md parsing, Jira mapping, work dates, spec.md header."""
-import json, re, shutil, subprocess, sys, pathlib
+"""Deterministic parts of the kit: tasks.md parsing, Jira mapping, spec.md header."""
+import json, re, shutil, sys, pathlib
 
 PHASE = re.compile(r"^##\s+Phase\s+(\d+)\s*:\s*(.+?)\s*$")
 TASK = re.compile(r"^\s*-\s+\[( |x|X)\]\s+(T\d+)\s+(.*\S)\s*$")
@@ -39,36 +39,6 @@ def plan(feature):
     return {"epic": epic, "phases": [
         {**item({"id": p["id"], "title": p["title"]}), "tasks": [item(t) for t in p["tasks"]]}
         for p in parse(feature)]}
-
-def git(feature, *args):
-    r = subprocess.run(["git", "-C", str(feature), *args], capture_output=True, text=True, encoding="utf-8")
-    if r.returncode:
-        sys.exit(r.stderr.strip())
-    return r.stdout
-
-def dates(feature):
-    """Start and end of the actual work, from the commits that carry each Jira key."""
-    if git(feature, "rev-parse", "--is-shallow-repository").strip() == "true":
-        sys.exit("Shallow clone: run `git fetch --unshallow` first, or start dates would be wrong")
-    fields = git(feature, "log", "--all", "-z", "--format=%as%x00%B").split("\0")
-    commits = list(zip(fields[::2], fields[1::2]))
-    data = plan(feature)
-    phases = []
-    for p in data["phases"]:
-        tasks = []
-        for t in p["tasks"]:
-            days = []
-            if t["jira"]:
-                key = re.compile(rf"(?<![A-Za-z0-9]){re.escape(t['jira'])}(?![A-Za-z0-9])")
-                days = [day for day, message in commits if key.search(message)]
-            tasks.append({"id": t["id"], "jira": t["jira"], "start": min(days, default=None),
-                          "end": max(days) if days and t["done"] else None})
-        starts = [t["start"] for t in tasks if t["start"]]
-        ends = [t["end"] for t in tasks]
-        phases.append({"id": p["id"], "jira": p["jira"], "start": min(starts, default=None),
-                       "end": max(ends) if all(ends) else None, "tasks": tasks})
-    started = [p["start"] for p in phases if p["start"]]
-    return {"epic": {"jira": data["epic"], "start": min(started, default=None)}, "phases": phases}
 
 def header(feature):
     text = (feature / "spec.md").read_text(encoding="utf-8")
@@ -143,6 +113,6 @@ def record(feature, item_id, key):
 
 if __name__ == "__main__":
     cmd, feature, *rest = sys.argv[1:]
-    fn = {"plan": plan, "header": header, "record": record, "dates": dates,
+    fn = {"plan": plan, "header": header, "record": record,
           "scan": scan, "note": note, "copy": copy}[cmd]
     print(json.dumps(fn(pathlib.Path(feature).resolve(), *rest), indent=2, ensure_ascii=False))
