@@ -19,5 +19,6 @@ jira:
     start: ""                # field ID of "Start date", e.g. customfield_10015
     end: "duedate"           # field that receives the end date
   status:
+    to_do: "To Do"
     in_progress: "In Progress"
     done: "Done"

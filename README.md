@@ -2,13 +2,13 @@
 
 Spec-driven development for Cursor: specifications are approved in Confluence, tracked in Jira and implemented with `/project-*` commands.
 
-> **Status:** 0.7.0, early. Installation and the task parser have been tested locally. The plugin has not yet been imported into Cursor, and the commands have not been run against Confluence and Jira.
+> **Status:** 0.8.0, early. Installation and the task parser have been tested locally. The plugin has not yet been imported into Cursor, and the commands have not been run against Confluence and Jira.
 
 ## How it works
 
 1. Draft a specification page in Confluence. A person approves it.
 2. Generate `spec.md`, the plan and the tasks from the approved page.
-3. Push the tasks to Jira, implement them, then sync and check for drift.
+3. Push the tasks to Jira, then implement them. Each task is assigned to whoever starts it and Jira is updated at every step, so colleagues see what is taken. Check for drift at the end.
 
 Every phase waits for a person. The agent never writes the approval line.
 
@@ -72,11 +72,12 @@ Listed in the order of a normal feature. Compared with [Spec Kit](https://github
 | `/project-tasks` | Breaks the plan into phases and tasks | `tasks` | Adds test and documentation tasks |
 | `/project-analyze` | Checks spec, plan and tasks, read-only | `analyze` | Project rules on top |
 | `/project-push` | Creates Jira Stories and Subtasks, without duplicates | None | New |
-| `/project-implement` | Implements the tasks with approval gates | `implement` | Requires the Jira mapping |
-| `/project-sync` | Updates Jira status and start and end dates from committed, tested tasks | None | New |
+| `/project-implement` | Claims each task in Jira, implements it with approval gates and closes it when tested and committed | `implement` | Requires the Jira mapping; updates assignee, status and dates in real time |
 | `/project-check` | Finds drift between Confluence, repository and Jira | None | New |
 | Not included | Compares code with spec and plan | `converge` | |
 | Not included | Builds quality checklists | `checklist` | |
+
+Upgrading from 0.7.0: `/project-sync` no longer exists, `/project-implement` does its work. Run `/project-init` again to refresh the scripts.
 
 Jira mapping: feature = Epic, phase = Story, task = Subtask.
 
